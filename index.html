@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Badge Verified</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Blue Badge Verified <span>✓</span></h1>
+    
+
+    <form action="success.html" onsubmit="return checkBadge()">
+        <label>Username</label>
+        <input type="text" placeholder="Enter username" required>
+
+        <label>Blue Badge No.</label>
+        <input type="text" id="badge" placeholder="Enter badge number" required>
+
+        <label>Confirm Blue Badge No.</label>
+        <input type="text" id="confirmBadge" placeholder="Confirm badge number" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    
+</div>
+
+<script>
+function checkBadge() {
+    let a = document.getElementById("badge").value;
+    let b = document.getElementById("confirmBadge").value;
+
+    if (a !== b) {
+        alert("Blue Badge Numbers do not match!");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>
