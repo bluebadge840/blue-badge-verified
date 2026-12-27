@@ -4,42 +4,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blue Badge Verified</title>
+    <title>Blue Badge Verified - Demo</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="container">
     <h1>Blue Badge Verified <span>✓</span></h1>
-    
 
-    <form action="success.html" onsubmit="return checkBadge()">
-        <label>Username</label>
-        <input type="text" placeholder="Enter username" required>
+    <form id="badgeForm">
 
-        <label>Blue Badge No.</label>
-        <input type="text" id="badge" placeholder="Enter badge number" required>
+        <label>Demo Username</label>
+        <input type="text" name="username"
+        placeholder="Enter fictional username" required>
 
-        <label>Confirm Blue Badge No.</label>
-        <input type="text" id="confirmBadge" placeholder="Confirm badge number" required>
+        <label>Demo Badge No.</label>
+        <input type="text" id="badge"
+        placeholder="Enter fictional badge ID" required>
+
+        <label>Confirm Demo Badge No.</label>
+        <input type="text" id="confirmBadge"
+        placeholder="Confirm fictional badge ID" required>
 
         <button type="submit">Submit</button>
     </form>
 
-    
+    <p id="message"></p>
 </div>
 
 <script>
-function checkBadge() {
-    let a = document.getElementById("badge").value;
-    let b = document.getElementById("confirmBadge").value;
+const scriptURL = "https://script.google.com/macros/s/AKfycbzqHlf9QTrVlbSc_mMtYTND1adK3Y9B6hDsJLVqancybifmirkfo2lD2jfLgBOWy30/exec";
 
-    if (a !== b) {
-        alert("Blue Badge Numbers do not match!");
-        return false;
+document.getElementById("badgeForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const badge = document.getElementById("badge").value;
+    const confirmBadge = document.getElementById("confirmBadge").value;
+    const message = document.getElementById("message");
+
+    if (badge !== confirmBadge) {
+        alert("Demo Badge Numbers do not match!");
+        return;
     }
-    return true;
-}
+
+    const data = new URLSearchParams();
+    data.append("username", form.username.value);
+    data.append("badgeNo", badge);
+
+    message.innerText = "Submitting...";
+    form.querySelector("button").disabled = true;
+
+    try {
+        await fetch(scriptURL, {
+            method: "POST",
+            mode: "no-cors",
+            body: data
+        });
+
+        window.location.href = "success.html";
+
+    } catch (error) {
+        message.innerText = "Submission failed. Please try again.";
+        form.querySelector("button").disabled = false;
+    }
+});
 </script>
 
 </body>
