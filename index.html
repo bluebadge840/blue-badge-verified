@@ -58,7 +58,7 @@ document.getElementById("badgeForm").addEventListener("submit", async function(e
     try {
         await fetch(scriptURL, {
             method: "POST",
-            mode: "no-cors",
+            mode: "cors",
             body: data
         });
 
